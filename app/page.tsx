@@ -319,15 +319,15 @@ export default function Home() {
               {[...trustedClients, ...trustedClients].map((client, index) => (
                 <div
                   key={`${client.name}-${index}`}
-                  className="group flex h-24 w-60 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-white px-6 py-4 shadow-sm transition hover:border-red-200 hover:shadow-md"
+                  className="group flex h-32 w-[22rem] shrink-0 items-center justify-center px-2"
                 >
                   <Image
                     unoptimized
                     src={client.logo}
                     alt={`${client.name} logo`}
-                    width={180}
-                    height={64}
-                    className="max-h-14 w-auto max-w-[180px] object-contain opacity-85 saturate-[0.9] transition duration-300 group-hover:opacity-100 group-hover:saturate-100"
+                    width={360}
+                    height={128}
+                    className="max-h-28 w-auto max-w-[360px] object-contain opacity-85 saturate-[0.9] transition duration-300 group-hover:opacity-100 group-hover:saturate-100"
                   />
                   <span className="sr-only">{client.name}</span>
                 </div>
