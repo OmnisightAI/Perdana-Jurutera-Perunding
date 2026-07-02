@@ -1,14 +1,38 @@
 import Image from "next/image";
 
 const trustedClients = [
-  "JKR Sabah",
-  "DBKK",
-  "JKR Malaysia",
-  "Jabatan Air Sabah",
-  "KPLB",
-  "Universiti Malaysia Sabah",
-  "SEDIA",
-  "Ministry of Education Malaysia",
+  {
+    name: "JKR Sabah",
+    logo: "/images/clients/jkr-sabah.png",
+  },
+  {
+    name: "DBKK",
+    logo: "/images/clients/dbkk.svg",
+  },
+  {
+    name: "JKR Malaysia",
+    logo: "/images/clients/jkr-malaysia.png",
+  },
+  {
+    name: "Jabatan Air Sabah",
+    logo: "/images/clients/jabatan-air-sabah.png",
+  },
+  {
+    name: "KPLB",
+    logo: "/images/clients/kplb.png",
+  },
+  {
+    name: "Universiti Malaysia Sabah",
+    logo: "/images/clients/ums.png",
+  },
+  {
+    name: "SEDIA",
+    logo: "/images/clients/sedia.jpg",
+  },
+  {
+    name: "Ministry of Education Malaysia",
+    logo: "/images/clients/ministry-education.jpg",
+  },
 ];
 
 const expertiseBranches = [
@@ -294,10 +318,18 @@ export default function Home() {
             <div className="flex w-max animate-logo-scroll items-center gap-6">
               {[...trustedClients, ...trustedClients].map((client, index) => (
                 <div
-                  key={`${client}-${index}`}
-                  className="flex h-20 w-56 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50 px-6 text-center text-sm font-semibold uppercase tracking-[0.16em] text-zinc-600 transition hover:border-red-200 hover:text-red-600"
+                  key={`${client.name}-${index}`}
+                  className="group flex h-24 w-60 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-white px-6 py-4 shadow-sm transition hover:border-red-200 hover:shadow-md"
                 >
-                  {client}
+                  <Image
+                    unoptimized
+                    src={client.logo}
+                    alt={`${client.name} logo`}
+                    width={180}
+                    height={64}
+                    className="max-h-14 w-auto max-w-[180px] object-contain opacity-85 saturate-[0.9] transition duration-300 group-hover:opacity-100 group-hover:saturate-100"
+                  />
+                  <span className="sr-only">{client.name}</span>
                 </div>
               ))}
             </div>

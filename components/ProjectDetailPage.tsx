@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import ModelViewer from "./ModelViewer";
 
 type LabelValue = {
   label: string;
@@ -13,6 +14,14 @@ type Feature = {
   description: string;
 };
 
+type InteractiveModel = {
+  src: string;
+  alt: string;
+  eyebrow: string;
+  heading: string;
+  description: string;
+};
+
 type ProjectDetailPageProps = {
   title: string;
   subtitle: string;
@@ -20,6 +29,7 @@ type ProjectDetailPageProps = {
   heroAlt: string;
   generalInfo: LabelValue[];
   overview: string;
+  interactiveModel?: InteractiveModel;
   storyTitle: string;
   storyParagraphs: string[];
   storyImage: string;
@@ -42,6 +52,7 @@ export default function ProjectDetailPage({
   heroAlt,
   generalInfo,
   overview,
+  interactiveModel,
   storyTitle,
   storyParagraphs,
   storyImage,
@@ -122,6 +133,33 @@ export default function ProjectDetailPage({
           </div>
         </div>
       </section>
+
+      {interactiveModel && (
+        <section className="border-b border-zinc-200 bg-zinc-50/60 py-16 md:py-24">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-3xl">
+              <p className="mb-3 text-sm uppercase tracking-[0.2em] text-red-600">
+                {interactiveModel.eyebrow}
+              </p>
+
+              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                {interactiveModel.heading}
+              </h2>
+
+              <p className="mt-6 text-lg leading-8 text-zinc-600">
+                {interactiveModel.description}
+              </p>
+            </div>
+
+            <div className="mt-10 overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-zinc-100 shadow-sm">
+              <ModelViewer
+                src={interactiveModel.src}
+                alt={interactiveModel.alt}
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr]">
