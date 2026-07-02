@@ -32,6 +32,14 @@ export default function Page() {
         },
       ]}
       overview="The Kingfisher Overpass and Road Upgrades project supports improved traffic performance and road connectivity within a busy Kota Kinabalu urban corridor."
+      interactiveModel={{
+        src: "/models/kingfisher-overpass.glb",
+        alt: "Interactive 3D model of the Kingfisher overpass and road upgrades",
+        eyebrow: "INTERACTIVE MODEL",
+        heading: "Explore the Kingfisher overpass in 3D",
+        description:
+          "Explore the 3D model and see how LiDAR-enabled surveying and advanced spatial capture help our engineers assess overpass geometry, deck layout, and construction context with greater clarity.",
+      }}
       storyTitle="Strengthening the Kingfisher road corridor"
       storyParagraphs={[
         "Kingfisher is a key urban area connected to UMS, Sepanggar, surrounding residential communities, and the wider Kota Kinabalu road network.",
