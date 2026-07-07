@@ -33,6 +33,15 @@ export const metadata: Metadata = {
     "Kota Kinabalu engineering consultant",
   ],
   alternates: { canonical: siteUrl },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-icon.png" },
+    ],
+  },
   openGraph: {
     title: "Perdana Jurutera Perunding | Civil & Structural Engineers Sabah",
     description:
