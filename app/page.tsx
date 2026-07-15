@@ -457,12 +457,6 @@ export default function Home() {
                 <p className="mt-3 text-zinc-900">+60 88 261 873</p>
               </div>
 
-              <div>
-                <p className="text-sm uppercase tracking-[0.18em] text-zinc-500">
-                  Email
-                </p>
-                <p className="mt-3 text-zinc-900">pjpkksabah@gmail.com</p>
-              </div>
             </div>
           </div>
         </div>
